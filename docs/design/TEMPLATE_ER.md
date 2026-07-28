@@ -3,7 +3,7 @@
 *   **Author:** [Your Name / Team]
 *   **Status:** [Draft / In-Review / Approved]
 *   **Date:** [YYYY-MM-DD]
-*   **Associated Technical Design (TDD):** [Link to TECH-xxx.md]
+*   **Associated Technical Design (TECH):** [Link to TECH-xxx.md]
 *   **Tier:** [Typically 2 — ER docs are usually reserved for schema-changing work. See `SDD_PIPELINE.md` §Tiers.]
 
 ---

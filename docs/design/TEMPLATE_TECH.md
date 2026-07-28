@@ -1,4 +1,4 @@
-# Technical Design Document (TDD) / Engineering Requirements: [Feature/System Name]
+# Technical Design (TECH) / Engineering Requirements: [Feature/System Name]
 
 *   **Author:** [Your Name / Team]
 *   **Status:** [Draft / In-Review / Approved]

@@ -5,12 +5,25 @@
 [![TDD Stack](https://img.shields.io/badge/Testing-JUnit5%20%7C%20Mockito%20%7C%20AssertJ-green.svg)](https://junit.org/junit5/)
 [![License](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
 
-A personal, AI-driven pipeline for going from **Business Requirements** to a tested
+An AI-driven pipeline for taking an engineering org from **Business Requirements** to a tested
 **Implementation** via Test-Driven Development — with rigor that scales to the size of the
 change, and traceability from requirement to test enforced by CI, not by discipline alone.
 
 This repository is a **Git Template Repository**. Instantiate it (or run `bootstrap.sh`) to
 start a new project with the pipeline, its automation, and a stack-kit pre-wired.
+
+> **About this repo:** built and run solo, as a portfolio piece — but designed for team/company
+> adoption, not just organizing one person's work. That's why the templates keep things like
+> Product Owner sign-off, Compliance review, and multi-persona sections instead of trimming down
+> to a single-user tone: the point is to demonstrate bringing AI-enforced spec-driven development
+> into a real engineering org, not just to journal my own solo changes.
+
+> **Prior art:** the phase structure and `CONSTITUTION.md` concept were deliberately modeled on
+> current spec-driven-development tooling — [GitHub Spec Kit](https://github.com/github/spec-kit)'s
+> `/constitution → /specify → /plan → /tasks → /implement` flow and AWS Kiro's
+> `requirements.md → design.md → tasks.md` — rather than invented from scratch. What's specific to
+> this repo is the Tier system, the HLD→TECH→test traceability script, and the stack-kit split.
+> See `PIPELINE_REBUILD_PLAN.md` §8 for the full rationale.
 
 ---
 
