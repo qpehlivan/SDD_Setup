@@ -1,90 +1,94 @@
-# 🏗️ SDD_Setup: Software Design & Development Bootstrap Template
+# 🏗️ SDD_Setup: Software Design & Development Bootstrap Template (v2)
 
 [![Java Version](https://img.shields.io/badge/Java-19+-orange.svg)](https://jdk.java.net/)
 [![Maven](https://img.shields.io/badge/Maven-3.x-blue.svg)](https://maven.apache.org/)
 [![TDD Stack](https://img.shields.io/badge/Testing-JUnit5%20%7C%20Mockito%20%7C%20AssertJ-green.svg)](https://junit.org/junit5/)
 [![License](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
 
-An end-to-end blueprint and code starter designed to transition systematically from **Business Requirements** to a production-ready, heavily-tested **Implementation** via Test-Driven Development (TDD).
+A personal, AI-driven pipeline for going from **Business Requirements** to a tested
+**Implementation** via Test-Driven Development — with rigor that scales to the size of the
+change, and traceability from requirement to test enforced by CI, not by discipline alone.
 
-This repository is configured as a **Git Template Repository**. You can clone or instantiate it to start any new Java/Maven project with standard SDD pipelines and testing stacks pre-configured.
+This repository is a **Git Template Repository**. Instantiate it (or run `bootstrap.sh`) to
+start a new project with the pipeline, its automation, and a stack-kit pre-wired.
 
 ---
 
 ## 🏛️ The SDD Pipeline
 
-Each feature in your project's lifecycle travels through three clean, focused phases:
-
 ```
 ┌─────────────────────────────────┐
-│     1. High-Level Design        │ ◄── [docs/design/TEMPLATE_HLD.md]
-│     (Business Requirements)     │     What & Why (User journeys, Scope, KPIs)
+│  1. High-Level Design  (/sdd-hld)│ ◄── docs/design/TEMPLATE_HLD.md — What & Why, Tier, HLD-3.<n> reqs
 └────────────────┬────────────────┘
-                 │
                  ▼
 ┌─────────────────────────────────┐
-│     2. Technical Design         │ ◄── [docs/design/TEMPLATE_TECH.md] & [TEMPLATE_ER.md]
-│   (Engineering Requirements)    │     How (Architecture, APIs, DB Schemas, Indexes)
+│  2. Technical Design (/sdd-tech)│ ◄── TEMPLATE_TECH.md + TEMPLATE_ER.md — How, RTM: req→component→Test ID
 └────────────────┬────────────────┘
-                 │
                  ▼
 ┌─────────────────────────────────┐
-│       3. Implementation         │ ◄── [src/main/java] & [src/test/java]
-│        (following TDD)          │     Delivery (Red-Green-Refactor testing cycle)
+│  3. Implementation   (/sdd-tdd) │ ◄── One RTM row at a time: Red → Green → Refactor
 └─────────────────────────────────┘
 ```
 
----
-
-## 🚀 Key Features
-
-*   **Integrated Design Templates:** Up-to-date templates for High-Level Design, Technical/Engineering Design, and database Entity-Relationship Modeling (with full Mermaid.js diagram examples).
-*   **TDD Setup Out-of-the-box:** Pre-configured `pom.xml` including:
-    *   **JUnit 5** (Jupiter engine for execution)
-    *   **Mockito** (Core & JUnit Jupiter mock extension)
-    *   **AssertJ** (For descriptive, readable test assertions)
-*   **Surefire & Failsafe Plugins:** Automatic separation of Unit Tests (`mvn test`) and Integration Tests (`mvn verify`).
-*   **Centralized Playbook:** Full, hands-on, runnable TDD walkthrough inside `SDD_PIPELINE.md`.
+Full detail (including a real, passing worked example) is in **[SDD_PIPELINE.md](SDD_PIPELINE.md)**.
 
 ---
 
-## 🛠️ Quick Start & Usage
+## 🚀 What's in v2
 
-### 1. Create Your Project Repository
-1.  Click the green **"Use this template"** button at the top of this GitHub repository page (if private, ensure you are logged in).
-2.  Name your new repository (e.g., `MyAwesomeProject`).
-3.  Clone your new repository to your local workspace:
-    ```bash
-    git clone https://github.com/your-username/MyAwesomeProject.git
-    ```
+* **Tiers (0/1/2):** a typo fix doesn't get an 11-section design doc; a new subsystem does.
+  Thresholds are defined in `SDD_PIPELINE.md`.
+* **A constitution:** `docs/design/CONSTITUTION.md` holds the non-negotiables (test-first,
+  traceability, mark ambiguity instead of guessing) that all three skills below enforce.
+* **Claude Code skills, not just templates:** `/sdd-hld`, `/sdd-tech`, `/sdd-tdd` interview you
+  phase by phase and refuse to call a phase done until it's actually complete.
+* **Requirement-ID traceability:** every HLD requirement (`HLD-3.<n>`) has an RTM row with a
+  named test; `scripts/check_traceability.sh` fails if any link in that chain is missing.
+* **A CI gate, not an honor system:** `.github/workflows/sdd-gate.yml` blocks a PR that touches
+  implementation code without matching design docs (unless it's declared Tier 0), or fails
+  traceability, or fails the build.
+* **Stack-kits:** the pipeline itself (docs, skills, CI, traceability) is language-agnostic.
+  `stack-kits/java-maven/` is the only kit today — JUnit 5, Mockito, AssertJ, Surefire (unit) +
+  Failsafe (integration). Add another kit for another stack without touching the core.
 
-### 2. Configure Your Project
-1.  Open `pom.xml` in your IDE.
-2.  Update the `<groupId>`, `<artifactId>`, and `<name>` tags:
-    ```xml
-    <groupId>com.yourcompany</groupId>
-    <artifactId>my-awesome-project</artifactId>
-    <name>MyAwesomeProject</name>
-    ```
+---
 
-### 3. Start the SDD & TDD Cycle
-To implement a new feature:
-1.  **Checkout a branch:** `git checkout -b feature/my-new-feature`
-2.  **Design (Phase 1 & 2):** Copy `docs/design/TEMPLATE_HLD.md` and `TEMPLATE_TECH.md` to `docs/design/HLD-my-new-feature.md` and `TECH-my-new-feature.md`. Author your design.
-3.  **TDD Execution (Phase 3):**
-    *   Write your tests in `src/test/java/` (Red phase).
-    *   Implement minimum code to pass in `src/main/java/` (Green phase).
-    *   Clean and optimize your code (Refactor phase).
-4.  **Verify & Push:** Ensure all tests pass with `mvn clean verify`, then open a Pull Request to merge your specifications and tested code into `main`.
+## 🛠️ Quick Start
+
+### Option 1 — GitHub template
+1. **"Use this template"** on this repo → create your new repo.
+2. Clone it, then pick a stack-kit and merge its contents into your project root (or start from
+   `bootstrap.sh`'s output if you generated the new repo locally first).
+
+### Option 2 — Local bootstrap
+```bash
+./bootstrap.sh ../MyAwesomeProject java-maven
+cd ../MyAwesomeProject
+rm -rf .git && git init
+```
+Then update the `groupId`/`artifactId`/`name` in `pom.xml`.
+
+### Run your first feature through the pipeline
+```bash
+git checkout -b feature/my-new-feature
+```
+Then, in Claude Code: `/sdd-hld` → `/sdd-tech` → `/sdd-tdd`. Look at
+`docs/design/HLD-order-discount.md` / `TECH-order-discount.md` first if you want to see a
+completed Tier 1 example before doing your own.
+
+Before opening a PR: `./scripts/check_traceability.sh` and your stack-kit's build/test command
+(e.g. `mvn -q verify` from `stack-kits/java-maven/`) should both pass — `sdd-gate.yml` re-checks
+both on the PR anyway.
 
 ---
 
 ## 📖 Deep-Dive Documentation
 
-*   **[SDD_PIPELINE.md](SDD_PIPELINE.md):** The complete playbook detailing the philosophy, directory structures, branch lifecycle, and a step-by-step TDD calculator tutorial.
-*   **[docs/design/TEMPLATE_HLD.md](docs/design/TEMPLATE_HLD.md):** Blueprint for business objectives, scope boundaries, and personas.
-*   **[docs/design/TEMPLATE_TECH.md](docs/design/TEMPLATE_TECH.md):** Blueprint for system architecture, sequence flows, API tables, security configurations, and testing matrices.
-*   **[docs/design/TEMPLATE_ER.md](docs/design/TEMPLATE_ER.md):** Standalone blueprint for database tables, keys, indexing strategies, caching structures, and migration rollback setups.
+* **[SDD_PIPELINE.md](SDD_PIPELINE.md):** the full playbook — tiers, traceability, branching, and
+  the worked example.
+* **[docs/design/CONSTITUTION.md](docs/design/CONSTITUTION.md):** the non-negotiables.
+* **[docs/design/TEMPLATE_HLD.md](docs/design/TEMPLATE_HLD.md) / [TEMPLATE_TECH.md](docs/design/TEMPLATE_TECH.md) / [TEMPLATE_ER.md](docs/design/TEMPLATE_ER.md):** the three phase templates.
+* **[stack-kits/README.md](stack-kits/README.md):** what a stack-kit is and how to add one.
 
 ---
 

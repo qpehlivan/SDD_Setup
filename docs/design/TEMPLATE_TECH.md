@@ -2,6 +2,7 @@
 
 *   **Author:** [Your Name / Team]
 *   **Status:** [Draft / In-Review / Approved]
+*   **Tier:** [1 / 2 — carried over from the HLD. Tier 1 may skip §§6-8, 10-11 if not applicable.]
 *   **Date:** [YYYY-MM-DD]
 *   **HLD Reference:** [Link to HLD-xxx.md]
 *   **ERD/Database Reference:** [Link to ER-xxx.md if database alterations are extensive]
@@ -19,12 +20,14 @@ Provide a brief technical overview of the system/feature. What are the key techn
 *   List of services, modules, or databases that are untouched but relevant for context.
 
 ### 1.3 Requirements Traceability Matrix (RTM)
-Verify that every requirement from the HLD has a corresponding technical design element.
+Verify that every requirement from the HLD has a corresponding technical design element AND a
+named test. `scripts/check_traceability.sh` fails the build if a row here has no matching test
+(by Test ID) in `src/test`, or if a test claims an HLD Req ID that isn't listed here.
 
-| HLD Req ID | Description | TECH Component/Module | Technical Approach |
-| :--- | :--- | :--- | :--- |
-| **HLD-1.1** | Enforce strong passwords | `AuthService` class | Inject a regex-based validation utility with robust exception throwing. |
-| **HLD-1.2** | Send verification email | `NotificationWorker` | Produce `USER_REGISTERED` event to Kafka; consumer sends email. |
+| HLD Req ID | Description | TECH Component/Module | Technical Approach | Test ID(s) |
+| :--- | :--- | :--- | :--- | :--- |
+| **HLD-1.1** | Enforce strong passwords | `AuthService` class | Inject a regex-based validation utility with robust exception throwing. | `AuthServiceTest#rejectsWeakPassword` |
+| **HLD-1.2** | Send verification email | `NotificationWorker` | Produce `USER_REGISTERED` event to Kafka; consumer sends email. | `NotificationWorkerTest#sendsVerificationEmailOnRegistration` |
 
 ---
 
@@ -208,13 +211,15 @@ sequenceDiagram
 ---
 
 ## 9. Test & Verification Plan (TDD Alignment)
-Use this section to plan out your TDD tests BEFORE writing code.
+Use this section to plan out your TDD tests BEFORE writing code. Every test method here must
+match a Test ID in the §1.3 RTM, and its `@DisplayName` in code must be prefixed with the HLD
+Req ID it satisfies, e.g. `@DisplayName("HLD-1.1: rejects password shorter than 8 characters")`.
 
 ### 9.1 Unit Test Layout
-| Target Class | Test Case Behavior Description | Input | Expected Output/Side-Effect |
-| :--- | :--- | :--- | :--- |
-| `OrderService` | Should throw exception if stock is unavailable | `productId`, `qty=5` | Throws `OutOfStockException` |
-| `OrderService` | Should calculate tax accurately | `subtotal=100.0` | Returns tax of `8.0` (8% tax rate) |
+| HLD Req ID | Target Class | Test Case Behavior Description | Input | Expected Output/Side-Effect |
+| :--- | :--- | :--- | :--- | :--- |
+| **HLD-1.1** | `OrderService` | Should throw exception if stock is unavailable | `productId`, `qty=5` | Throws `OutOfStockException` |
+| **HLD-1.1** | `OrderService` | Should calculate tax accurately | `subtotal=100.0` | Returns tax of `8.0` (8% tax rate) |
 
 ### 9.2 Integration & Mocking Plan
 *   **External Mocks:** WireMock for the payment processor gateway API.

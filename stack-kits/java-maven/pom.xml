@@ -8,7 +8,7 @@
     <artifactId>sdd-setup</artifactId>
     <version>1.0-SNAPSHOT</version>
     <name>SDD_Setup</name>
-    <description>A premium bootstrap template repository implementing the full HLD -> TECH -> ER -> TDD pipeline for modern Java applications.</description>
+    <description>Java/Maven stack-kit for the SDD pipeline. Bootstrapped into a new project alongside docs/, .claude/, and .github/ from the core template.</description>
 
     <properties>
         <maven.compiler.source>19</maven.compiler.source>

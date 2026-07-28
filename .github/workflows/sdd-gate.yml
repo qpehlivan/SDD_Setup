@@ -1,0 +1,57 @@
+name: SDD Gate
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine changed files
+        id: diff
+        run: |
+          git fetch origin "${{ github.base_ref }}" --depth=1
+          echo "files<<EOF" >> "$GITHUB_OUTPUT"
+          git diff --name-only "origin/${{ github.base_ref }}"...HEAD >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+
+      - name: Require HLD + TECH docs for Tier >= 1 changes
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          CHANGED_FILES: ${{ steps.diff.outputs.files }}
+        run: |
+          set -e
+          touches_impl=$(echo "$CHANGED_FILES" | grep -E '^stack-kits/[^/]+/src/main/' || true)
+
+          if [ -z "$touches_impl" ]; then
+            echo "No stack-kit main-source changes; skipping doc-presence check."
+            exit 0
+          fi
+
+          if echo "$PR_BODY" | grep -qiE '^Tier:\s*0'; then
+            echo "PR declares Tier 0; skipping doc-presence check."
+            exit 0
+          fi
+
+          has_hld=$(echo "$CHANGED_FILES" | grep -E '^docs/design/HLD-.*\.md$' || true)
+          has_tech=$(echo "$CHANGED_FILES" | grep -E '^docs/design/TECH-.*\.md$' || true)
+
+          if [ -z "$has_hld" ] || [ -z "$has_tech" ]; then
+            echo "::error::This PR changes stack-kit main source but the PR body doesn't declare Tier 0, and no matching docs/design/HLD-*.md + TECH-*.md are present on this branch. Run /sdd-hld and /sdd-tech, or declare 'Tier: 0' in the PR description if this really doesn't need them."
+            exit 1
+          fi
+
+          echo "Doc presence check passed."
+
+      - name: Run traceability check
+        run: ./scripts/check_traceability.sh
+
+      - name: Build & test (java-maven stack-kit)
+        if: hashFiles('stack-kits/java-maven/pom.xml') != ''
+        working-directory: stack-kits/java-maven
+        run: mvn -q -B verify

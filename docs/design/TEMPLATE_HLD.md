@@ -2,9 +2,17 @@
 
 *   **Author:** [Your Name / Team]
 *   **Status:** [Draft / In-Review / Approved]
+*   **Tier:** [0 / 1 / 2 — see `SDD_PIPELINE.md` §Tiers. Tier 0 changes skip this doc entirely.]
 *   **Date:** [YYYY-MM-DD]
 *   **Target Release Milestone:** [e.g., Q3 MVP]
 *   **Product Spec Link:** [Link to PM PRD/Brief]
+
+> Every bullet under **§3 (Scope)** gets an ID: `HLD-3.<n>`. These are the concrete, testable
+> requirements — Phase 2 (TECH) references them in its Requirements Traceability Matrix, and
+> Phase 3 tests declare which one they satisfy. §2 objectives/KPIs are business outcomes
+> (e.g. "+15% conversion") — they don't get IDs and don't need a matching test; they're
+> measured after release, not proven by a unit test. If a requirement is ambiguous, write
+> `[NEEDS CLARIFICATION: <question>]` inline instead of guessing — see `CONSTITUTION.md` §4.
 
 ---
 
@@ -28,8 +36,8 @@ Define exactly *why* we are building this and how we will measure if we succeede
 Establish clear boundaries to prevent scope creep during technical design and execution.
 
 ### 3.1 In-Scope (Phase 1 / MVP)
-*   [e.g., User email registration, password strength enforcement]
-*   [e.g., Basic profile creation and verification email]
+*   **HLD-3.1:** [e.g., User email registration, password strength enforcement]
+*   **HLD-3.2:** [e.g., Basic profile creation and verification email]
 
 ### 3.2 Out-of-Scope (Deferred to Later Phases)
 *   [e.g., Social login integration (Google, Apple) - planned for Phase 2]
