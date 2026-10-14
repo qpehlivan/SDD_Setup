@@ -8,7 +8,7 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -22,6 +22,16 @@ jobs:
       - name: Run traceability check
         run: ./scripts/check_traceability.sh
 
+      # ubuntu-latest's default JDK can be older than the pom's release level, so pin one.
+      - name: Set up Java (Maven projects)
+        if: hashFiles('stack-kits/java-maven/pom.xml', 'pom.xml') != ''
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: '**/pom.xml'
+
       - name: Build & test (java-maven stack-kit)
         if: hashFiles('stack-kits/java-maven/pom.xml') != ''
         working-directory: stack-kits/java-maven
@@ -33,7 +43,7 @@ jobs:
 
       - name: Set up Node (playwright-ts stack-kit)
         if: hashFiles('stack-kits/playwright-ts/package.json') != ''
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: lts/*
 
