@@ -12,41 +12,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Determine changed files
-        id: diff
-        run: |
-          git fetch origin "${{ github.base_ref }}" --depth=1
-          echo "files<<EOF" >> "$GITHUB_OUTPUT"
-          git diff --name-only "origin/${{ github.base_ref }}"...HEAD >> "$GITHUB_OUTPUT"
-          echo "EOF" >> "$GITHUB_OUTPUT"
-
       - name: Require HLD + TECH docs for Tier >= 1 changes
         env:
-          PR_BODY: ${{ github.event.pull_request.body }}
-          CHANGED_FILES: ${{ steps.diff.outputs.files }}
+          CHANGE_BODY: ${{ github.event.pull_request.body }}
         run: |
-          set -e
-          touches_impl=$(echo "$CHANGED_FILES" | grep -E '^stack-kits/[^/]+/src/main/' || true)
-
-          if [ -z "$touches_impl" ]; then
-            echo "No stack-kit main-source changes; skipping doc-presence check."
-            exit 0
-          fi
-
-          if echo "$PR_BODY" | grep -qiE '^Tier:\s*0'; then
-            echo "PR declares Tier 0; skipping doc-presence check."
-            exit 0
-          fi
-
-          has_hld=$(echo "$CHANGED_FILES" | grep -E '^docs/design/HLD-.*\.md$' || true)
-          has_tech=$(echo "$CHANGED_FILES" | grep -E '^docs/design/TECH-.*\.md$' || true)
-
-          if [ -z "$has_hld" ] || [ -z "$has_tech" ]; then
-            echo "::error::This PR changes stack-kit main source but the PR body doesn't declare Tier 0, and no matching docs/design/HLD-*.md + TECH-*.md are present on this branch. Run /sdd-hld and /sdd-tech, or declare 'Tier: 0' in the PR description if this really doesn't need them."
-            exit 1
-          fi
-
-          echo "Doc presence check passed."
+          git fetch origin "${{ github.base_ref }}" --depth=1
+          git diff --name-only "origin/${{ github.base_ref }}"...HEAD | ./scripts/check_design_docs.sh
 
       - name: Run traceability check
         run: ./scripts/check_traceability.sh
@@ -55,3 +26,25 @@ jobs:
         if: hashFiles('stack-kits/java-maven/pom.xml') != ''
         working-directory: stack-kits/java-maven
         run: mvn -q -B verify
+
+      - name: Build & test (bootstrapped Maven project)
+        if: hashFiles('pom.xml') != ''
+        run: mvn -q -B verify
+
+      - name: Set up Node (playwright-ts stack-kit)
+        if: hashFiles('stack-kits/playwright-ts/package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      # The kit ships no tests of its own, so this checks the toolchain (types, lint, format)
+      # without downloading browsers. Projects bootstrapped from it run their tests in
+      # their own .gitlab-ci.yml.
+      - name: Type check, lint & format (playwright-ts stack-kit)
+        if: hashFiles('stack-kits/playwright-ts/package.json') != ''
+        working-directory: stack-kits/playwright-ts
+        run: |
+          npm ci
+          npm run typecheck
+          npm run lint
+          npm run format:check

@@ -68,10 +68,13 @@ SDD_Setup/
 ├── .github/
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── workflows/sdd-gate.yml   # CI: doc-presence gate (Tier-aware) + traceability + build
-├── scripts/check_traceability.sh
+├── scripts/
+│   ├── check_traceability.sh    # HLD -> RTM -> test chain
+│   └── check_design_docs.sh     # Tier-aware doc-presence gate, shared by every CI platform
 ├── stack-kits/
 │   ├── README.md                # what a stack-kit is, how to add one
-│   └── java-maven/               # today's only kit: Java 19, Maven, JUnit5/Mockito/AssertJ
+│   ├── java-maven/               # Java 19, Maven, JUnit5/Mockito/AssertJ
+│   └── playwright-ts/            # Playwright + TypeScript, GitLab CI, Copilot prompt files
 └── bootstrap.sh                  # copy core + a stack-kit into a new project
 ```
 
@@ -125,9 +128,9 @@ feature/xxx    └─ /sdd-hld ─── /sdd-tech ─── /sdd-tdd (per RTM r
 ## Bootstrapping a New Project
 
 ```bash
-./bootstrap.sh ../MyAwesomeProject java-maven
+./bootstrap.sh ../MyAwesomeProject java-maven      # or: playwright-ts
 cd ../MyAwesomeProject
-rm -rf .git && git init
+git init                                           # skip if you bootstrapped into a cloned repo
 ```
 
 See `stack-kits/README.md` for what a kit contains and how to add one for another language.
