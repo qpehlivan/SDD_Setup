@@ -17,10 +17,10 @@ jobs:
           CHANGE_BODY: ${{ github.event.pull_request.body }}
         run: |
           git fetch origin "${{ github.base_ref }}" --depth=1
-          git diff --name-only "origin/${{ github.base_ref }}"...HEAD | ./scripts/check_design_docs.sh
+          git diff --name-only "origin/${{ github.base_ref }}"...HEAD | bash scripts/check_design_docs.sh
 
       - name: Run traceability check
-        run: ./scripts/check_traceability.sh
+        run: bash scripts/check_traceability.sh
 
       # ubuntu-latest's default JDK can be older than the pom's release level, so pin one.
       - name: Set up Java (Maven projects)

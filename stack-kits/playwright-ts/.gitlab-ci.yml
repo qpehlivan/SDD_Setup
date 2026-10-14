@@ -39,7 +39,7 @@ design-docs:
   script:
     - git fetch origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
     - export CHANGE_BODY="$CI_MERGE_REQUEST_DESCRIPTION"
-    - git diff --name-only "origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME...HEAD" | ./scripts/check_design_docs.sh
+    - git diff --name-only "origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME...HEAD" | bash scripts/check_design_docs.sh
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
@@ -47,7 +47,7 @@ traceability:
   stage: sdd
   before_script: []
   script:
-    - ./scripts/check_traceability.sh
+    - bash scripts/check_traceability.sh
 
 verify:
   stage: verify
