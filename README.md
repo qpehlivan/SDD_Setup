@@ -62,8 +62,8 @@ Full detail (including a real, passing worked example) is in **[SDD_PIPELINE.md]
   traceability, or fails the build.
 * **Stack-kits:** the pipeline itself (docs, skills, CI, traceability) is language-agnostic.
   Two kits today: `stack-kits/java-maven/` (JUnit 5, Mockito, AssertJ, Surefire + Failsafe) and
-  `stack-kits/playwright-ts/` (Playwright + TypeScript test suites, GitLab CI, Copilot agent-mode
-  prompts for the same three phases). See [stack-kits/README.md](stack-kits/README.md).
+  `stack-kits/playwright-ts/` (Playwright + TypeScript test suites, GitLab CI, Copilot repo
+  instructions; Copilot agent mode picks up the same three skills). See [stack-kits/README.md](stack-kits/README.md).
 
 ---
 

@@ -11,8 +11,8 @@ requirements, components, and tests, never about a specific build tool or langua
 - `playwright-ts/` — Playwright Test + TypeScript (UI and API tests), ESLint, Prettier, and a
   GitLab CI pipeline (`.gitlab-ci.yml`: SDD gate → type check/lint → smoke → full suite →
   GitLab Pages report) plus a GitLab merge-request template. Ships GitHub Copilot repo
-  instructions and `.github/prompts/sdd-*.prompt.md`, which run the same three phases in
-  Copilot agent mode. Test ID: `file.spec.ts#title`; the test is written as
+  instructions; Copilot agent mode reads the core's `.claude/skills/`, so `/sdd-hld`,
+  `/sdd-tech` and `/sdd-tdd` work there too. Test ID: `file.spec.ts#title`; the test is written as
   `test('HLD-x.y: title', ...)`, and the traceability script checks that `HLD-x.y` matches
   the RTM row. Build/test: `npm run verify`.
 
