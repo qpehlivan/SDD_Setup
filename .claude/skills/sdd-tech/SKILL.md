@@ -26,7 +26,8 @@ extensive (Tier 2, new tables/major migrations), also copy `TEMPLATE_ER.md` to
 ## 3. Build the Requirements Traceability Matrix (§1.3) first
 Before architecture or API details, walk every `HLD-<section>.<n>` requirement in the HLD and
 add one RTM row per requirement: component/module, technical approach, and — critically — a
-**Test ID** (`ClassName#methodName`) that will prove it. The Test ID doesn't need to exist yet;
+**Test ID** that will prove it, in the stack-kit's format (`ClassName#methodName` for java-maven,
+`file.spec.ts#title` for playwright-ts; see `stack-kits/README.md`). The Test ID doesn't need to exist yet;
 it's the name the test will have once `/sdd-tdd` writes it. This is the row `/sdd-tdd` and
 `scripts/check_traceability.sh` both key off, so every HLD requirement must appear here — no
 skipped rows.

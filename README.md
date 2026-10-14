@@ -61,8 +61,9 @@ Full detail (including a real, passing worked example) is in **[SDD_PIPELINE.md]
   implementation code without matching design docs (unless it's declared Tier 0), or fails
   traceability, or fails the build.
 * **Stack-kits:** the pipeline itself (docs, skills, CI, traceability) is language-agnostic.
-  `stack-kits/java-maven/` is the only kit today — JUnit 5, Mockito, AssertJ, Surefire (unit) +
-  Failsafe (integration). Add another kit for another stack without touching the core.
+  Two kits today: `stack-kits/java-maven/` (JUnit 5, Mockito, AssertJ, Surefire + Failsafe) and
+  `stack-kits/playwright-ts/` (Playwright + TypeScript test suites, GitLab CI, Copilot agent-mode
+  prompts for the same three phases). See [stack-kits/README.md](stack-kits/README.md).
 
 ---
 
@@ -75,11 +76,11 @@ Full detail (including a real, passing worked example) is in **[SDD_PIPELINE.md]
 
 ### Option 2 — Local bootstrap
 ```bash
-./bootstrap.sh ../MyAwesomeProject java-maven
+./bootstrap.sh ../MyAwesomeProject java-maven      # or: playwright-ts
 cd ../MyAwesomeProject
-rm -rf .git && git init
+git init                                           # skip if you bootstrapped into a cloned repo
 ```
-Then update the `groupId`/`artifactId`/`name` in `pom.xml`.
+Then update the `groupId`/`artifactId`/`name` in `pom.xml` (or `name` in `package.json`).
 
 ### Run your first feature through the pipeline
 ```bash
@@ -90,8 +91,8 @@ Then, in Claude Code: `/sdd-hld` → `/sdd-tech` → `/sdd-tdd`. Look at
 completed Tier 1 example before doing your own.
 
 Before opening a PR: `./scripts/check_traceability.sh` and your stack-kit's build/test command
-(e.g. `mvn -q verify` from `stack-kits/java-maven/`) should both pass — `sdd-gate.yml` re-checks
-both on the PR anyway.
+(e.g. `mvn -q verify`, or `npm run verify` for playwright-ts) should both pass — the CI gate
+(`sdd-gate.yml`, or the kit's `.gitlab-ci.yml`) re-checks both anyway.
 
 ---
 

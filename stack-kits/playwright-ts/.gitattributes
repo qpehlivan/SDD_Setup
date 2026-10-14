@@ -1,0 +1,4 @@
+# Keep LF everywhere so Prettier's check and the bash scripts behave the same on Windows and in CI.
+* text=auto eol=lf
+*.png binary
+*.jpg binary

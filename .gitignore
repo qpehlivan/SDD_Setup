@@ -40,3 +40,7 @@ build/
 
 ### Claude Code ###
 .claude/settings.local.json
+### Node (playwright-ts kit) ###
+node_modules/
+playwright-report/
+test-results/

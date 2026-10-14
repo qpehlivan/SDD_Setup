@@ -18,11 +18,15 @@ below.
 ## 1. Work the RTM one row at a time
 Take rows from §1.3 in order. For each `HLD Req ID` / `Test ID` pair:
 
-1. **RED** — write the test named exactly as the Test ID says (e.g.
-   `AuthServiceTest#rejectsWeakPassword`), with
-   `@DisplayName("<HLD Req ID>: <behavior in plain language>")`. Run it and confirm it fails
-   for the *expected* reason (missing implementation), not a compile error or a wrong-reason
-   failure.
+1. **RED** — write the test named exactly as the Test ID says, declaring its HLD Req ID in the
+   stack-kit's format (java-maven: method `AuthServiceTest#rejectsWeakPassword` with
+   `@DisplayName("<HLD Req ID>: <behavior>")`; playwright-ts: `test('<HLD Req ID>: <title>', ...)`
+   in the spec file the Test ID names). Run it and confirm it fails for the *expected* reason
+   (missing implementation), not a compile error or a wrong-reason failure.
+   In a test-automation project the "implementation" is the page object, fixture or API
+   helper the test drives, and the system under test already exists. RED there means the test
+   runs and fails on its assertion first (e.g. the page object method is still a stub, or the
+   expectation is temporarily inverted) — a test you have never seen fail proves nothing.
 2. **GREEN** — write the minimum production code to pass. Resist implementing behavior for a
    later RTM row while you're here — one row, one commit-sized step.
 3. **REFACTOR** — clean up now that it's green. Re-run the tests; they must stay green.
@@ -37,7 +41,7 @@ something different from what the doc says. The doc and the code must agree when
 per the constitution §6, they merge together.
 
 ## 3. After every RTM row is implemented
-Run the stack-kit's build/test command (e.g. `mvn -q verify` for `java-maven`) and
+Run the stack-kit's build/test command (`mvn -q verify` for java-maven, `npm run verify` for playwright-ts) and
 `scripts/check_traceability.sh` from the repo root. Both must pass:
 - traceability script: no RTM row without a matching test, no test claiming an HLD ID that
   isn't in the RTM.
