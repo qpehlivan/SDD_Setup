@@ -1,6 +1,6 @@
 # SDD Pipeline — Rebuild Plan (v2)
 
-Status: Draft
+Status: Implemented (v2); kept as the design rationale
 Author: Atilla
 Date: 2026-07-28
 Supersedes: v1 output in `SDD_PIPELINE.md`, `docs/design/TEMPLATE_*.md`, `pom.xml`
