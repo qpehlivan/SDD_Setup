@@ -25,6 +25,10 @@ start a new project with the pipeline, its automation, and a stack-kit pre-wired
 > this repo is the Tier system, the HLD→TECH→test traceability script, and the stack-kit split.
 > See `PIPELINE_REBUILD_PLAN.md` §8 for the full rationale.
 
+> **Applied example:** [playwright-toolshop-tests](https://gitlab.com/qpehlivan/playwright-toolshop-tests)
+> is a Playwright + TypeScript UI and API suite bootstrapped from the `playwright-ts` stack-kit
+> (GitLab CI, HTML report published to GitLab Pages).
+
 ---
 
 ## 🏛️ The SDD Pipeline
