@@ -74,7 +74,7 @@ SDD_Setup/
 ├── stack-kits/
 │   ├── README.md                # what a stack-kit is, how to add one
 │   ├── java-maven/               # Java 19, Maven, JUnit5/Mockito/AssertJ
-│   └── playwright-ts/            # Playwright + TypeScript, GitLab CI, Copilot prompt files
+│   └── playwright-ts/            # Playwright + TypeScript, GitLab CI, Copilot instructions
 └── bootstrap.sh                  # copy core + a stack-kit into a new project
 ```
 
