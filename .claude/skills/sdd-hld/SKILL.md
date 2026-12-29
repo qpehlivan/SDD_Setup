@@ -35,22 +35,20 @@ the `Tier` field from step 1.
 Work section by section (Executive Summary → Objectives → Scope → Personas/Journeys → NFRs →
 Risks → Open Questions). Ask the user targeted questions rather than inventing plausible
 answers — especially for anything that determines scope, success metrics, or a security/
-compliance constraint. As you go, number every §3 (Scope) bullet as `HLD-3.<n>` — these are
-the concrete, testable requirements that TECH and TDD trace against. §2 objectives/KPIs are
-business outcomes, not implementable requirements — leave them unnumbered; don't expect a
-test to prove them.
+compliance constraint. As you go, number every in-scope bullet under §3 (Scope) as
+`HLD-3.<n>` — these are the concrete, testable requirements that TECH and TDD trace against.
+Leave out-of-scope bullets unnumbered. §2 objectives/KPIs are business outcomes, not
+implementable requirements — leave them unnumbered; don't expect a test to prove them.
 
 ## 4. Never silently resolve ambiguity
 If the user's answer to something leaves a real ambiguity (e.g. "should this support both
 email and phone verification?" goes unanswered), write:
 `[NEEDS CLARIFICATION: <the specific question>]`
 inline in the doc, and ask that exact question back to the user in chat. Do not fill in a
-default and move on. This is the single most important rule of this skill — it's the gap
-that produced an unwanted default (an assumed tech stack) the last time this pipeline was
-built without it.
+default and move on: a plausible default hides a decision the user needs to make.
 
 ## 5. Exit criteria — don't declare Phase 1 done until:
-- Executive Summary and Scope sections are non-empty (mandatory at every tier).
+- Executive Summary, Scope, and NFRs sections are non-empty (mandatory at Tier 1 and Tier 2).
 - Every stated requirement has an `HLD-<section>.<n>` ID.
 - There are no unresolved `[NEEDS CLARIFICATION]` markers — either the user answered them
   (replace the marker with the answer) or explicitly deferred them (leave the marker, but say

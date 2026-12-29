@@ -45,7 +45,7 @@ Same rule as `/sdd-hld` §4: an unresolved engineering decision (e.g. "sync or a
 assumed default.
 
 ## 6. Exit criteria — don't declare Phase 2 done until:
-- Every HLD requirement ID has exactly one (or more) RTM row.
+- Every HLD requirement ID has at least one RTM row.
 - Every RTM row has a non-empty Test ID.
 - §9's unit test layout matches the RTM's Test IDs one-for-one.
 - No unresolved `[NEEDS CLARIFICATION]` markers, unless explicitly deferred with the user's OK.
