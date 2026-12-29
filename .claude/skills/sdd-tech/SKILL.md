@@ -27,14 +27,15 @@ extensive (Tier 2, new tables/major migrations), also copy `TEMPLATE_ER.md` to
 Before architecture or API details, walk every `HLD-<section>.<n>` requirement in the HLD and
 add one RTM row per requirement: component/module, technical approach, and — critically — a
 **Test ID** that will prove it, in the stack-kit's format (`ClassName#methodName` for java-maven,
-`file.spec.ts#title` for playwright-ts; see `stack-kits/README.md`). The Test ID doesn't need to exist yet;
+`file.spec.ts#title` for playwright-ts). The Test ID doesn't need to exist yet;
 it's the name the test will have once `/sdd-tdd` writes it. This is the row `/sdd-tdd` and
 `scripts/check_traceability.sh` both key off, so every HLD requirement must appear here — no
 skipped rows.
 
 ## 4. Fill the rest of the template
-Architecture, tech stack (read `stack-kits/<kit>/` for what's already in use — don't introduce
-a new language/framework without flagging it to the user first), data model, API specs,
+Architecture, tech stack (read the project's `pom.xml` or `package.json` for what's already in
+use; in the template repo these are under `stack-kits/<kit>/` — don't introduce a new
+language/framework without flagging it to the user first), data model, API specs,
 sequence flows, security, scalability, observability, and §9's per-requirement test layout
 (mirroring the RTM's Test IDs with input/expected-output detail).
 
