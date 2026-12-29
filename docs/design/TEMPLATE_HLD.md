@@ -7,7 +7,8 @@
 *   **Target Release Milestone:** [e.g., Q3 MVP]
 *   **Product Spec Link:** [Link to PM PRD/Brief]
 
-> Every bullet under **§3 (Scope)** gets an ID: `HLD-3.<n>`. These are the concrete, testable
+> Every in-scope bullet under **§3 (Scope)** gets an ID: `HLD-3.<n>`; out-of-scope bullets
+> don't. The numbered bullets are the concrete, testable
 > requirements — Phase 2 (TECH) references them in its Requirements Traceability Matrix, and
 > Phase 3 tests declare which one they satisfy. §2 objectives/KPIs are business outcomes
 > (e.g. "+15% conversion") — they don't get IDs and don't need a matching test; they're

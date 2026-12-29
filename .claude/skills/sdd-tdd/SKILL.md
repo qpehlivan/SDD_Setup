@@ -41,13 +41,16 @@ something different from what the doc says. The doc and the code must agree when
 per the constitution §6, they merge together.
 
 ## 3. After every RTM row is implemented
-Run the stack-kit's build/test command (`mvn -q verify` for java-maven, `npm run verify` for playwright-ts) and
-`scripts/check_traceability.sh` from the repo root. Both must pass:
+Run the stack-kit's build/test command (`mvn -q verify` for java-maven, `npm run verify` for
+playwright-ts) in the directory that holds the `pom.xml` or `package.json` (the project root, or
+`stack-kits/<kit>/` in the template repo), and `scripts/check_traceability.sh` from the repo root.
+Both must pass:
 - traceability script: no RTM row without a matching test, no test claiming an HLD ID that
   isn't in the RTM.
 - build: unit + integration tests green.
 
 ## 4. Hand off
-Tell the user implementation is complete and ready for a PR using
-`.github/PULL_REQUEST_TEMPLATE.md` — Tier, linked HLD/TECH docs, and traceability/build status
+Tell the user implementation is complete and ready for a PR/MR using the project's template
+(`.github/PULL_REQUEST_TEMPLATE.md`, or `.gitlab/merge_request_templates/Default.md` in projects
+bootstrapped from playwright-ts) — Tier, linked HLD/TECH docs, and traceability/build status
 should all be true statements by the time they open it, not aspirational ones.

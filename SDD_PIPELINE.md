@@ -42,8 +42,8 @@ Classify a change *before* opening any design doc:
 | Tier | What it looks like | HLD | TECH | ER |
 | :--- | :--- | :--- | :--- | :--- |
 | **0** | Bug fix, typo, config/dependency bump, no new behavior, no schema change | Skipped — one-line rationale in the PR description | Skipped | Skipped |
-| **1** | New feature/behavior inside the existing architecture, no new external dependency or migration | Trimmed (Summary, Scope, NFRs mandatory) | Full | Only if schema touched |
-| **2** | New subsystem, new external integration, schema-changing migration | Full | Full | Full |
+| **1** | New feature/behavior inside the existing architecture, no new external dependency or migration | Trimmed (Summary, Scope, NFRs mandatory) | §§6-8 and 10-11 may be skipped if not applicable | Only if schema touched |
+| **2** | New subsystem, new external integration, schema-changing migration | Full | Full | Only if schema-heavy (new tables, major migrations) |
 
 Getting the tier wrong in the direction of "too heavy" is what kills SDD processes in practice —
 when in doubt, ask `/sdd-hld`, don't default to Tier 2.
